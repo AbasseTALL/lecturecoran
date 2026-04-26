@@ -1,0 +1,128 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style3.css">
+
+    <style>
+        /* Les diacritiques deviennent rouges */
+        .dia {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="title-box">
+        <h2>La combinaison des lettres avec le fatha</h2>
+    </div>
+
+    <table class="arabic-table" dir="rtl">
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td id="s1" data-sound="1" >قَرَعَ</td>
+            <td id="s2" data-sound="2" >قَـذَفَ</td>
+            <td id="s3" data-sound="3" >قَـسَـمَ</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td id="s4" data-sound="4" >كَذَبَ</td>
+            <td id="s5" data-sound="5" >كَدَجَ</td>
+            <td id="s6" data-sound="6" >كَسَـرَ</td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td id="s7" data-sound="7" >لَـزَقَ</td>
+            <td id="s8" data-sound="8" >لَـدَغَ</td>
+            <td id="s9" data-sound="9" >لَمَـسَ</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td id="s10" data-sound="10" >مَـدَرَ</td>
+            <td id="s11" data-sound="11" >مَـرَجَ</td>
+            <td id="s12" data-sound="12" >فَـنَـحَ</td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td id="s13" data-sound="13" >نَـذَرَ</td>
+            <td id="s14" data-sound="14" >نَـزَحَ</td>
+            <td id="s15" data-sound="15" >نَـبَـغَ</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td id="s16" data-sound="16" >هَـدَرَ</td>
+            <td id="s17" data-sound="17" >هَـرَبَ</td>
+            <td id="s18" data-sound="18" >هَـتَـفَ</td>
+        </tr>
+
+        <!-- Ligne 7 -->
+        <tr>
+            <td id="s19" data-sound="19" >وَثَبَ</td>
+            <td id="s20" data-sound="20" >وَعَـدَ</td>
+            <td id="s21" data-sound="21" >وَقَفَ</td>
+        </tr>
+
+        <!-- Ligne 8 -->
+        <tr>
+            <td id="s22" data-sound="22" >يَسَرَ</td>
+            <td id="s23" data-sound="23" >يَمَنَ</td>
+            <td id="s24" data-sound="24" >يَنَعَ</td>
+        </tr>
+
+    </table>
+
+    <a href="page5.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Damma/page1.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons6/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>

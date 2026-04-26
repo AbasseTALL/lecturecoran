@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Les petites sourates pendant la prière</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <div class="title">
+        LES PETITES SOURATES SE LISANT<br>
+        PENDANT LA PRIÈRE
+    </div>
+
+    <table class="priere">
+        <tr>
+            <td>Se lit trois ou cinq fois pendant l’inclinaison</td>
+            <td class="rtl">سُبْحَانَ رَبِّيَ الْعَظِيمِ</td>
+        </tr>
+        <tr>
+            <td>En se levant de l’inclinaison</td>
+            <td class="rtl">سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ</td>
+        </tr>
+        <tr>
+            <td>En étant debout après l’inclinaison</td>
+            <td class="rtl">رَبَّنَا لَكَ الْحَمْدُ</td>
+        </tr>
+        <tr>
+            <td>Se lit trois ou cinq fois pendant la prosternation</td>
+            <td class="rtl">سُبْحَانَ رَبِّيَ الْأَعْلَى</td>
+        </tr>
+        <tr>
+            <td>En saluant le côté droit et le côté gauche</td>
+            <td class="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</td>
+        </tr>
+        <tr>
+            <td>Après la salutation (à droite et à gauche)</td>
+            <td class="rtl">
+                اللَّهُمَّ أَنْتَ السَّلَامُ<br>
+                وَمِنْكَ السَّلَامُ
+            </td>
+        </tr>
+    </table>
+
+    <div class="traduction">
+        <h3>TRADUCTION :</h3>
+        <ol>
+            <li>Gloire à mon Seigneur Le Très Grand.</li>
+            <li>Qu’Allah exauce celui qui Le loue.</li>
+            <li>Notre Seigneur à Toi la louange.</li>
+            <li>Gloire à mon Seigneur Le Très Haut.</li>
+            <li>Paix et Miséricorde d’Allah soient sur vous.</li>
+            <li>Ô Allah, Tu es la Paix et Tu es source de Paix. Tu es béni en Toi-Même, Toi le Possesseur de la Majesté et de la Noblesse.</li>
+        </ol>
+    </div>
+
+    <a href="../Invocation/page.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Sourates/page1.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+
+<script>
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+</body>
+</html>
+

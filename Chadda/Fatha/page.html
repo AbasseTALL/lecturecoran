@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="title-box">
+        <h2>Le Chada avec le Fatha</h2>
+    </div>
+
+    <table dir="rtl" class = "arabic-table">
+
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td  id="s1" data-sound="1" colspan="2">عَـ فْ فَ == عَـفَّ</td>
+            <td  id="s2" data-sound="2">خَـ صْـ صَـ == خَـصَّ</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td id="s3" data-sound="3" colspan="2">رَدْدَ == رَدَّ</td>
+            <td id="s4" data-sound="4">أَنْ نَ == أَنَّ</td>
+        </tr>
+        <!-- Ligne 3 -->
+        <tr>
+            <td id="s5" data-sound="5">مَـتَّـعَ</td>
+            <td id="s6" data-sound="6">بَـصَّـرَ</td>
+            <td id="s7" data-sound="7">بَـيَّـنَ</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td id="s8" data-sound="8">نَـخْـزِ يَـنَّ</td>
+            <td id="s9" data-sound="9">يَـعْـلَـمَـنَّ</td>
+            <td id="s10" data-sound="10">يَـذْ هَـبَـنَّ</td>
+        <!-- Ligne 5 -->
+        <tr>
+            <td id="s11" data-sound="11" colspan="3">مَـنْ فَـوَّضَ أَمْـرَهُ لِـلَّـذِى خَـلَـقَـهُ</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td id="s12" data-sound="12" colspan="3">أَذْهَــبَ هَـمَّـهُ 🔵 وَكَـشَـفَ غَـمَّـهُ</td>
+        </tr>
+
+        <!-- Ligne 7 -->
+        <tr>
+            <td id="s13" data-sound="13" colspan="3">وَ سَـهَّـلَ أَمْـرَهُ 🔵 وَ يَـسَّـرَ عُـسْـرَهُ</td>
+        </tr>
+
+    </table>
+
+    <a href="../../Lettres_lunaire_AL/page.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Damma/page.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

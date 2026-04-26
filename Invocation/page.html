@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Invocation après l’Adhan</title>
+
+    <!-- Police arabe -->
+    <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+    <div class="ornate-title">
+        INVOCATION<br>
+        APRÈS L’ADHAN
+    </div>
+
+    <div class="invocation rtl">
+        <p>
+            اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ
+        </p>
+        <p>
+            آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ
+        </p>
+        <p>
+            وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ
+        </p>
+    </div>
+
+    <!-- TAHIYYATE -->
+    <div class="section-box">
+        <div class="section-title ornate">TAHIYYATE</div>
+
+        <div class="ayahs tahiyyate">
+            <div>التَّحِيَّاتُ لِلَّهِ</div>
+            <div>الزَّاكِيَاتُ للَّهِ</div>
+            <div>الطَّيِّبَاتُ الصَّلَوَاتُ للَّهِ</div>
+
+            <div class="spacer"></div>
+
+            <div>السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</div>
+            <div>السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ</div>
+
+            <div class="spacer"></div>
+
+            <div>أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</div>
+            <div>وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
+        </div>
+
+    </div>
+
+    <a href="../Adhan_Iqama/page.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Priere/page.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+
+<script>
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+</body>
+</html>
+

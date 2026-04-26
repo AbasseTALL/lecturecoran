@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            text-align:center;
+
+        }
+
+        /* 🔥 NOUVEAU CONTENEUR */
+        .main-content{
+            flex:1; /* pousse le footer en bas */
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+        }
+
+
+        /* ===== LANGUE ===== */
+        .lang-switch{
+            position:absolute;
+            top:10px;
+            right:15px;
+        }
+
+        .lang-switch select{
+            padding:5px;
+            border-radius:5px;
+        }
+
+        /* ===== IMAGE ===== */
+        .instruction-img{
+            margin-top:15px;
+        }
+
+        .instruction-img img{
+            width:120px;
+            opacity:0.9;
+        }
+
+
+
+        .footer-content{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
+        }
+
+        .footer-left,
+        .footer-center,
+        .footer-right{
+            display:flex;
+            align-items:center;
+            gap:2px;
+        }
+
+        .arabic-dua{
+            direction:rtl;
+            font-size:15px;
+            font-family:"Amiri", serif;
+            color:#1e7f6c;
+        }
+
+        .latin-dua{
+            font-style:italic;
+            color:#666;
+        }
+
+        .separator{
+            color:#ccc;
+        }
+
+        .footer-right{
+            font-size:20px;
+        }
+
+        .home-footer{
+            margin-top:20px;
+        }
+
+        /* ===== BOX ===== */
+        .home-box{
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.1);
+            max-width:600px;
+            margin:80px auto 50px auto; /* 🔥 espace haut + bas */
+            flex:1; /* 🔥 pousse naturellement le footer */
+        }
+
+        .home-box h1{
+            color:#1e7f6c;
+            margin-bottom:15px;
+        }
+
+        .home-box h2{
+            color:#444;
+            font-size:16px;
+            margin-bottom:10px;
+        }
+
+        .home-box p{
+            color:#555;
+            font-size:17px;
+            margin-bottom:20px;
+        }
+
+        .home-box a{
+            display:inline-block;
+            padding:12px 30px;
+            background:#1e7f6c;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .home-box a:hover{
+            background:#145f52;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== LANGUE ===== -->
+<div class="lang-switch">
+    <select id="langSelect">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+    </select>
+</div>
+
+
+<div class="main-content"> <!-- 🔥 AJOUT -->
+<div class="home-box">
+
+    <h1 data-i18n="welcome">📘 Bienvenue</h1>
+
+    <h2 id="instruction-title" data-i18n="instruction">
+        Cliquez sur une cellule pour écouter le son
+    </h2>
+
+    <p data-i18n="description">
+        Sélectionnez un cours dans le menu à gauche
+        pour commencer votre apprentissage progressif
+        de la lecture arabe.
+    </p>
+
+    <a href="Alphabet/page1.html" data-i18n="start">
+        Commencer l'Alphabet
+    </a>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const startBtn = document.querySelector(".home-box a");
+
+        startBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const firstCourse = "Alphabet/page1.html";
+
+            window.parent.document.querySelector("iframe[name='viewer']").src = firstCourse;
+
+            const parentDoc = window.parent.document;
+
+            const menuItems = parentDoc.querySelectorAll(".menu-item");
+            const links = parentDoc.querySelectorAll(".submenu a");
+
+            menuItems.forEach(item => item.classList.remove("active"));
+            links.forEach(link => link.classList.remove("active-course"));
+
+            const targetLink = parentDoc.querySelector(`a[href="${firstCourse}"]`);
+
+            if (targetLink) {
+                const parentMenu = targetLink.closest(".menu-item");
+
+                parentMenu.classList.add("active");
+                targetLink.classList.add("active-course");
+
+                window.parent.localStorage.setItem("activeMenu", parentMenu.querySelector("span").innerText);
+                window.parent.localStorage.setItem("activeCourse", firstCourse);
+            }
+        });
+
+        // ==========================
+// 🌍 TRADUCTION GLOBALE (SANS FOOTER)
+// ==========================
+        const translations = {
+            fr: {
+                welcome: "📘 Bienvenue",
+                instruction: "Cliquez sur une cellule pour écouter le son",
+                description: "Sélectionnez un cours dans le menu à gauche pour commencer votre apprentissage progressif de la lecture arabe.",
+                start: "Commencer l'Alphabet"
+            },
+            en: {
+                welcome: "📘 Welcome",
+                instruction: "Click on a cell to play the sound",
+                description: "Select a course from the left menu to start your progressive learning of Arabic reading.",
+                start: "Start Alphabet"
+            },
+            ar: {
+                welcome: "📘 مرحبا",
+                instruction: "اضغط على الخلية لسماع الصوت",
+                description: "اختر درسًا من القائمة على اليسار لبدء تعلم القراءة العربية تدريجيًا.",
+                start: "ابدأ الأبجدية"
+            }
+        };
+
+        const langSelect = document.getElementById("langSelect");
+
+        langSelect.addEventListener("change", function () {
+            const lang = this.value;
+
+            // 🔥 Traduire uniquement les éléments avec data-i18n
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        });
+        document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+
+    });
+</script>
+</div>
+
+</div>
+
+<footer class="home-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-left">
+            © 2026 Apprentissage Arabe • Tous droits réservés
+            <span class="separator">|</span>
+            Développé avec ❤️ pour l'éducation
+        </div>
+
+        <div class="footer-center">
+            <span class="arabic-dua">اللَّهُمَّ زِدْنِي عِلْمًا</span>
+            <span class="separator">|</span>
+            <span class="latin-dua">Allahumma zidnî ‘ilman</span>
+        </div>
+
+        <div class="footer-right">
+            🕋
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

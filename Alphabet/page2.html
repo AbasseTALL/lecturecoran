@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>La séparation de ressemblage entre les letres </title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+<!-- ===== BARRE DE NAVIGATION ENTRE PAGES ===== -->
+<div class="page-navigation">
+
+
+    <!-- Bouton suivant -->
+    <a href="page3.html" class="nav-btn next">
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+</div>
+
+
+
+
+<div class="container">
+    <h2>La séparation de ressemblage entre les letres</h2>
+
+    <table>
+
+        <!-- 🌟 LIGNE AJOUTÉE : 3 cellules au-dessus -->
+        <tr>
+            <td>ب</td>
+            <td>ت</td>
+            <td>ث</td>
+        </tr>
+
+        <!-- 🌟 LIGNE AJOUTÉE : 3 cellules au-dessus -->
+        <tr>
+            <td>ح</td>
+            <td>ج</td>
+            <td>خ</td>
+        </tr>
+
+        <tr>
+            <td>د</td>
+            <td>ذ</td>
+        </tr>
+        <tr>
+            <td>ر</td>
+            <td>ز</td>
+        </tr>
+        <tr>
+            <td>س</td>
+            <td>ش</td>
+        </tr>
+        <tr>
+            <td>ص</td>
+            <td>ض</td>
+        </tr>
+        <tr>
+            <td>ط</td>
+            <td>ظ</td>
+        </tr>
+        <tr>
+            <td>ع</td>
+            <td>غ</td>
+        </tr>
+        <tr>
+            <td>ق</td>
+            <td>ف</td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    function playSound(name) {
+        const audio = new Audio('sons/' + name + '.mp3');
+        audio.play();
+    }
+
+    // Ajout automatique du son à chaque case
+    document.querySelectorAll("td").forEach(cell => {
+        cell.style.cursor = "pointer";
+        cell.addEventListener("click", () => {
+            let letter = cell.textContent.trim();
+            playSound(letter);
+        });
+    });
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+
+</script>
+
+
+</body>
+</html>

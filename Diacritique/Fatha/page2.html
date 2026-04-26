@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="title-box">
+        <h2>La combinaison des lettres avec le fatha</h2>
+    </div>
+
+    <table class="arabic-table" dir="rtl">
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td  id="s1" data-sound="1" >رَأَسَ</td>
+            <td  id="s2" data-sound="2" >وَدَقَ</td>
+            <td  id="s3" data-sound="3" >رَأَبَ</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td  id="s4" data-sound="4" >أَدَبَ</td>
+            <td  id="s5" data-sound="5" >أَرَكَ</td>
+            <td  id="s6" data-sound="6" >أَزَرَ</td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td  id="s7" data-sound="7" >دَرَسَ</td>
+            <td  id="s8" data-sound="8" >دَرَعَ</td>
+            <td  id="s9" data-sound="9" >دَأَبَ</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td  id="s10" data-sound="10" >ذَرَأَ</td>
+            <td  id="s11" data-sound="11" >ذَرَقَ</td>
+            <td  id="s12" data-sound="12" >ذَرَعَ</td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td  id="s13" data-sound="13" >رَزَقَ</td>
+            <td  id="s14" data-sound="14" >رَدَمَ</td>
+            <td  id="s15" data-sound="15" >رَأَفَ</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td  id="s16" data-sound="16" >زَأَرَ</td>
+            <td  id="s17" data-sound="17" >زَرَدَ</td>
+            <td  id="s18" data-sound="18" >زَرَعَ</td>
+        </tr>
+
+        <!-- Ligne 7 -->
+        <tr>
+            <td  id="s19" data-sound="19" >وَزَنَ</td>
+            <td  id="s20" data-sound="20" >وَزَرَ</td>
+            <td  id="s21" data-sound="21" >وَأَدَ</td>
+        </tr>
+    </table>
+
+
+    <a href="page1.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="page3.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons2/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>
+

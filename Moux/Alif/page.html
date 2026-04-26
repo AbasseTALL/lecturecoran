@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="title-box">
+        <h2>Le sons "a" final est prolonger (ex: aaaa, baaa, taaa, saaa)</h2>
+    </div>
+
+    <table class="arabic-table" dir="rtl">
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td id="s1" data-sound="1" >ءَا</td>
+            <td id="s2" data-sound="2" >بَـا</td>
+            <td id="s3" data-sound="3" >تَـا</td>
+            <td id="s4" data-sound="4" >ثَـا</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td id="s5" data-sound="5" >جَـا</td>
+            <td id="s6" data-sound="6" >حَـا</td>
+            <td id="s7" data-sound="7" >خَـا</td>
+            <td id="s8" data-sound="8" >دَا</td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td id="s9" data-sound="9" >ذَا</td>
+            <td id="s10" data-sound="10" >رَا</td>
+            <td id="s11" data-sound="11" >زَا</td>
+            <td id="s12" data-sound="12" >سَـا</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td id="s13" data-sound="13" >شَـا</td>
+            <td id="s14" data-sound="14" >صَـا</td>
+            <td id="s15" data-sound="15" >ضَـا</td>
+            <td id="s16" data-sound="16" >طَـا</td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td id="s17" data-sound="17" >ظَـا</td>
+            <td id="s18" data-sound="18" >عَـا</td>
+            <td id="s19" data-sound="19" >غَـا</td>
+            <td id="s20" data-sound="20" >فَـا</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td id="s21" data-sound="21" >قَـا</td>
+            <td id="s22" data-sound="22" >كَـا</td>
+            <td id="s23" data-sound="23" >لَا</td>
+            <td id="s24" data-sound="24" >مَـا</td>
+        </tr>
+
+        <!-- Ligne 7 -->
+        <tr>
+            <td id="s25" data-sound="25" >نَـا</td>
+            <td id="s26" data-sound="26" >هَـا</td>
+            <td id="s27" data-sound="27" >وَا</td>
+            <td id="s28" data-sound="28" >يَا</td>
+        </tr>
+
+    </table>
+
+    <a href="../../Soukoun/Kasra/page1.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Waw/page.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>
+
+

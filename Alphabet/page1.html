@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Alphabet Arabe</title>
+
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+<!-- ===== BARRE DE NAVIGATION ENTRE PAGES ===== -->
+<div class="page-navigation">
+
+
+    <!-- Bouton suivant -->
+    <a href="page2.html" class="nav-btn next">
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+</div>
+
+
+
+
+<div class="container">
+    <h2>L'Alphabet Arabe</h2>
+
+    <table>
+        <tr>
+            <td onclick="playSound('ا')">ا<small>a</small></td>
+            <td onclick="playSound('ب')">ب<small>ba</small></td>
+            <td onclick="playSound('ت')">ت<small>ta</small></td>
+            <td onclick="playSound('ث')">ث<small>sa</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ج')">ج<small>dja</small></td>
+            <td onclick="playSound('ح')">ح<small>ha</small></td>
+            <td onclick="playSound('خ')">خ<small>kha</small></td>
+            <td onclick="playSound('د')">د<small>da</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ذ')">ذ<small>za</small></td>
+            <td onclick="playSound('ر')">ر<small>ra</small></td>
+            <td onclick="playSound('ز')">ز<small>za</small></td>
+            <td onclick="playSound('س')">س<small>sa</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ش')">ش<small>sha</small></td>
+            <td onclick="playSound('ص')">ص<small>ssa</small></td>
+            <td onclick="playSound('ض')">ض<small>da</small></td>
+            <td onclick="playSound('ط')">ط<small>tta</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ظ')">ظ<small>za</small></td>
+            <td onclick="playSound('ع')">ع<small>a</small></td>
+            <td onclick="playSound('غ')">غ<small>gha</small></td>
+            <td onclick="playSound('ف')">ف<small>fa</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ق')">ق<small>qa</small></td>
+            <td onclick="playSound('ك')">ك<small>ka</small></td>
+            <td onclick="playSound('ل')">ل<small>la</small></td>
+            <td onclick="playSound('م')">م<small>ma</small></td>
+        </tr>
+        <tr>
+            <td onclick="playSound('ن')">ن<small>na</small></td>
+            <td onclick="playSound('ه')">ه<small>ha</small></td>
+            <td onclick="playSound('و')">و<small>wa</small></td>
+            <td onclick="playSound('ي')">ي<small>ya</small></td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    function playSound(name) {
+        const audio = new Audio('sons/' + name + '.mp3');
+        audio.play();
+    }
+
+
+        // PREVENIR LE MENU QUE LA PAGE A CHANGE
+        window.parent.postMessage({
+        page: window.location.href
+        }, '*');
+
+
+</script>
+
+</body>
+</html>

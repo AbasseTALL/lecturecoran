@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diacritiques des lettres - Partie 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="document">
+    <h2>Diacritiques des lettres:</h2>
+
+    <table class="table-container">
+        <thead>
+        <tr>
+            <th class="header-right">le début de mot</th>
+            <th class="header-center">le centre de mot</th>
+            <th class="header-left">la fin de mot</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـح</div>
+                سم<span class="red">ـح</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـحـ</div>
+                س<span class="red">ـحـ</span>ب
+            </td>
+            <td class="arabic-cell">
+                <div class="red">حـ</div>
+                <span class="red">حـ</span>رس
+            </td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـخ</div>
+                نف<span class="red">ـخ</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـخـ</div>
+                ن<span class="red">ـخـ</span>ل
+            </td>
+            <td class="arabic-cell">
+                <div class="red">خـ</div>
+                <span class="red">خـ</span>ـتم
+            </td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـد</div>
+                عق<span class="red">ـد</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـد</div>
+                ب<span class="red">ـدـ</span>ر
+            </td>
+            <td class="arabic-cell">
+                <div class="red">د</div>
+                <span class="red">د</span>رس
+            </td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـذ</div>
+                نب<span class="red">ـذ</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـذ</div>
+                ح<span class="red">ـذ</span>ر
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ذ</div>
+                <span class="red">ذ</span>هب
+            </td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـر</div>
+                ذك<span class="red">ـر</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـر</div>
+                ب<span class="red">ـر</span>ع
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ر</div>
+                <span class="red">ر</span>آف
+            </td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td class="arabic-cell">
+                <div class="red">ـز</div>
+                وك<span class="red">ـز</span>
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ـز</div>
+                حـ<span class="red">ـز</span>م
+            </td>
+            <td class="arabic-cell">
+                <div class="red">ز</div>
+                <span class="red">ز</span>رع
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <hr class="separator">
+
+    <a href="page1.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="page3.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+    <p class="instruction">
+        L'élève est chargé de lire seulement les lettres <span class="red">colorées en rouge</span>
+    </p>
+
+</div>
+
+<script>
+    function playSound(name) {
+        const audio = new Audio('sons/' + name + '.mp3');
+        audio.play();
+    }
+
+    // 🔴 1) CLICK DIRECT SUR LA LETTRE ROUGE
+    document.querySelectorAll(".red").forEach(el => {
+        el.style.cursor = "pointer";
+
+        el.onclick = (e) => {
+            e.stopPropagation(); // empêche de déclencher le clic cellule
+
+            let chars = el.textContent.trim();
+
+            for (let c of chars) {
+                if (c === "ـ") continue; // ignorer le trait d'attache
+                playSound(c);
+            }
+
+            // Animation 200 ms
+            el.classList.add("animate");
+            setTimeout(() => {
+                el.classList.remove("animate");
+            }, 200);
+        };
+    });
+
+    // 🔊 2) CLICK SUR TOUTE LA CELLULE
+    document.querySelectorAll("td.arabic-cell").forEach(cell => {
+        cell.style.cursor = "pointer";
+
+        cell.onclick = () => {
+
+            // Cherche la première lettre rouge de la cellule
+            const red = cell.querySelector(".red");
+            if (!red) return;
+
+            let chars = red.textContent.trim();
+
+            for (let c of chars) {
+                if (c === "أ") c = "ا";
+                playSound(c);
+            }
+
+            // Animation sur la lettre rouge, pas sur toute la cellule
+            red.classList.add("animate");
+            setTimeout(() => {
+                red.classList.remove("animate");
+            }, 200);
+        };
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+
+</body>
+</html>

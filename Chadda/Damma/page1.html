@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="title-box">
+        <h2>Le chadda avec le damma</h2>
+    </div>
+
+    <table dir="rtl" class = "arabic-table">
+
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td id="s1" data-sound="1">أَيَّانَ</td>
+            <td id="s2" data-sound="2">سَـمَّاعُـونَ</td>
+            <td id="s3" data-sound="3">أَكَّالُونَ</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td id="s4" data-sound="4">تُـسِـرُّونَ</td>
+            <td id="s5" data-sound="5">تَـعُـدُّونَ</td>
+            <td id="s6" data-sound="6">يُـصَـلُّـونَ</td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td id="s7" data-sound="7">قَـرِّي</td>
+            <td id="s8" data-sound="8">يُـنَـجِّي</td>
+            <td id="s9" data-sound="9">رَبِّي</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td id="s10" data-sound="10" colspan="3">كَـلَّا بَلْ تُـحِـبُّـونَ الْعَاجِـلَـةَ</td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td id="s11" data-sound="11" colspan="3">وَ إِنِّي لَـغَـفَّارٌ لِـمَـنْ تَابَ</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td id="s12" data-sound="12" colspan="3">دِ ينُـنَا يُـقَـوِّي مُـحَـبَّـتَـنَا</td>
+        </tr>
+
+    </table>
+
+    <a href="page.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Kasra/page.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons1/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice de lecture</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+    <div class="title-box">
+        <h2>Les lettres solaires Al (Alif-lam Achchamsiya)</h2>
+    </div>
+
+    <table dir="rtl" class = "arabic-table">
+
+
+        <!-- Ligne 1 -->
+        <tr>
+            <td id="s1" data-sound="1" >الزُّمَـرُ</td>
+            <td id="s2" data-sound="2" >الضُّـحَـى</td>
+            <td id="s3" data-sound="3" >الرَّعْـدُ</td>
+        </tr>
+
+        <!-- Ligne 2 -->
+        <tr>
+            <td id="s4" data-sound="4" >الشُّـورَى</td>
+            <td id="s5" data-sound="5" >الطُّـورُ</td>
+            <td id="s6" data-sound="6" >الصَّـفُّ</td>
+        </tr>
+
+        <!-- Ligne 3 -->
+        <tr>
+            <td id="s7" data-sound="7" colspan="2">غَافِـرِ الذَّنْبِ</td>
+            <td id="s8" data-sound="8" >قَابِـلِ التَّوْبِ</td>
+        </tr>
+
+        <!-- Ligne 4 -->
+        <tr>
+            <td id="s9" data-sound="9" colspan="2">مَـلِـكِ النَّاسِ</td>
+            <td id="s10" data-sound="10" >يَوْمَ التَّـلَاقِ</td>
+        </tr>
+
+        <!-- Ligne 5 -->
+        <tr>
+            <td id="s11" data-sound="11" colspan="2">وَ الَّيْـلِ إِذَا يَـغْـشَـى</td>
+            <td id="s12" data-sound="12" >وَ النَّـهَـارِ إِذَا تَـجَـلَّى</td>
+        </tr>
+
+        <!-- Ligne 6 -->
+        <tr>
+            <td id="s13" data-sound="13" colspan="2">وَالسَّـمَاءِ وَالطَارِقِ</td>
+            <td id="s14" data-sound="14" >أَنَّجْـمُ الشَّاقِبُ</td>
+        </tr>
+
+        <tr>
+            <td id="s15" data-sound="15" colspan="3">مَا أَجْـمَـلَ الدِّيـنَ وَ الدُّنْيَا إِذَا جُـمِـعَا</td>
+        </tr>
+
+    </table>
+
+    <a href="../Chadda_tanwin/page.html" class="nav-btn prev">  <!-- href actif -->
+        <span class="icon">◀</span>
+        <span>Précédent</span>
+    </a>
+
+    <a href="../Adhan_Iqama/page.html" class="nav-btn next">  <!-- href actif -->
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+
+</div>
+
+<script>
+    let currentAudio = null;
+
+    function playSound(num) {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        currentAudio = new Audio("sons/" + num + ".mp3");
+        currentAudio.play().catch(() => {
+            console.log("Audio manquant :", num);
+        });
+    }
+
+    document.querySelectorAll("td[data-sound]").forEach(td => {
+        td.addEventListener("click", () => {
+            playSound(td.dataset.sound);
+        });
+    });
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

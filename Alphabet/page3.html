@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>La séparation des lettres qui ont à peu près les mêmes prononciations</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+
+<body>
+
+<!-- ===== BARRE DE NAVIGATION ENTRE PAGES ===== -->
+<div class="page-navigation">
+
+
+    <!-- Bouton suivant -->
+    <a href="../Diacritique_lettre/page1.html" class="nav-btn next">
+        <span>Suivant</span>
+        <span class="icon">▶</span>
+    </a>
+</div>
+
+
+
+
+<div class="container">
+    <h2>La séparation des lettres qui ont à peu près les mêmes prononciations</h2>
+
+    <table>
+        <tr>
+            <td>ز</td>
+            <td>ذ</td>
+        </tr>
+        <tr>
+            <td>س</td>
+            <td>ث</td>
+        </tr>
+        <tr>
+            <td>ض</td>
+            <td>د</td>
+        </tr>
+        <tr>
+            <td>ث</td>
+            <td>ص</td>
+        </tr>
+        <tr>
+            <td>غ</td>
+            <td>خ</td>
+        </tr>
+        <tr>
+            <td>ا</td>
+            <td>ع</td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    function playSound(name) {
+        const audio = new Audio('sons/' + name + '.mp3');
+        audio.play();
+    }
+
+    // Ajout automatique du son à chaque case
+    document.querySelectorAll("td").forEach(cell => {
+        cell.style.cursor = "pointer";
+        cell.addEventListener("click", () => {
+            let letter = cell.textContent.trim();
+            playSound(letter);
+        });
+    });
+
+    // PREVENIR LE MENU QUE LA PAGE A CHANGE
+    window.parent.postMessage({
+        page: window.location.href
+    }, '*');
+
+</script>
+
+
+</body>
+</html>
